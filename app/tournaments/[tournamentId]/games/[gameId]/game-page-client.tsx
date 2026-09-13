@@ -30,6 +30,7 @@ import {
 } from "@/lib/tournament";
 import { useTournamentStore } from "@/lib/useTournamentStore";
 import { GameDetails, GameScoreboard } from "@/app/components/game-scoreboard";
+import { nanoid } from "nanoid";
 
 export default function GamePageClient({
   tournamentId,
@@ -144,7 +145,7 @@ export default function GamePageClient({
       riichiSticks: 0,
       hands: [
         {
-          id: crypto.randomUUID(),
+          id: nanoid(),
           outcome: winType,
           handNumber: game.hands.length + 1,
           roundWind: currentRoundWind,
@@ -205,7 +206,7 @@ export default function GamePageClient({
       riichiSticks: activeRiichiSticks,
       hands: [
         {
-          id: crypto.randomUUID(),
+          id: nanoid(),
           outcome: "ryuukyoku",
           handNumber: game.hands.length + 1,
           roundWind: currentRoundWind,
@@ -295,9 +296,9 @@ export default function GamePageClient({
 
     const alreadyDeclared = riichiSeats.includes(seat);
 
-    if (!alreadyDeclared && game.scores[seat] < 1000) {
-      return;
-    }
+    // if (!alreadyDeclared && game.scores[seat] < 1000) {
+    //   return;
+    // }
 
     const nextRiichiSeats = alreadyDeclared
       ? riichiSeats.filter((item) => item !== seat)

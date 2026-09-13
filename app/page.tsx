@@ -12,12 +12,13 @@ import {
   type Tournament,
   type TournamentRules,
 } from "@/lib/tournament";
+import { nanoid } from 'nanoid';
 
 export default function Home() {
   const router = useRouter();
   const { setTournaments, tournaments, upsertTournament } = useTournamentStore();
   const [language, setLanguage] = useState<Language>("zh");
-  const [tournamentName, setTournamentName] = useState("周五立直麻将赛");
+  const [tournamentName, setTournamentName] = useState("比赛");
   const [playerNames, setPlayerNames] = useState([
     "玩家 1",
     "玩家 2",
@@ -35,11 +36,13 @@ export default function Home() {
       setMessage(t("createError", language));
       return;
     }
+    
+    console.log("", tournamentName, cleanNames, uma, rules);
 
     const tournament: Tournament = {
-      id: crypto.randomUUID(),
+      id: nanoid(),
       name: tournamentName.trim(),
-      players: cleanNames.map((name) => ({ id: crypto.randomUUID(), name })),
+      players: cleanNames.map((name) => ({ id: nanoid(), name })),
       uma,
       rules: normalizeTournamentRules(rules),
       games: [],

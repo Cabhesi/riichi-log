@@ -284,7 +284,7 @@ function SeatBox({
 }) {
   const accent = getSeatAccentClasses(seat);
   const isRiichi = riichiSeats.includes(seat);
-  const canDeclareRiichi = game.scores[seat] >= 1000;
+  const canDeclareRiichi = true; // game.scores[seat] >= 1000;
 
   return (
     <div
@@ -293,17 +293,17 @@ function SeatBox({
       <div className={`absolute inset-x-0 top-0 h-1 ${accent.bar}`} />
       {game.dealer === seat ? (
         <div className="absolute inset-x-3 bottom-0 text-center">
-          <span className="block text-[10px] font-black uppercase tracking-normal text-white/80">
+          <span className="block text-[20px] font-black uppercase tracking-normal text-white/80">
             {t("dealer", language)}
           </span>
           <span className="block h-1 rounded-t bg-white shadow-[0_0_12px_rgba(255,255,255,0.45)]" />
         </div>
       ) : null}
       <div>
-        <p className="truncate text-lg font-black text-slate-100">
+        <p className="truncate text-2xl font-black text-slate-100">
           {game.seats[seat].name}
         </p>
-        <p className="mt-1 text-3xl font-black leading-none text-cyan-50">
+        <p className="mt-1 text-[2.625rem] font-black leading-none text-cyan-50">
           {game.scores[seat].toLocaleString()}
         </p>
         <p className="mt-2 text-xs font-semibold text-slate-500">
@@ -318,7 +318,7 @@ function SeatBox({
                 ? "border-rose-300/70 bg-rose-300/15 text-rose-100"
                 : "border-cyan-300/15 bg-[#0f141d] text-slate-300 hover:border-cyan-300/35 disabled:text-slate-600"
             }`}
-            disabled={!canDeclareRiichi && !isRiichi}
+            disabled={/*!canDeclareRiichi && !isRiichi*/false}
             onClick={() => onToggleRiichiSeat(seat)}
             type="button"
           >

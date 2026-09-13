@@ -12,6 +12,7 @@ import {
   type Player,
 } from "@/lib/tournament";
 import { useTournamentStore } from "@/lib/useTournamentStore";
+import { nanoid } from "nanoid";
 
 export default function NewGamePageClient({
   tournamentId,
@@ -74,7 +75,7 @@ export default function NewGamePageClient({
       {} as Record<(typeof seatWinds)[number], Player>
     );
     const game: Game = {
-      id: crypto.randomUUID(),
+      id: nanoid(),
       name: `${t("games", language)} ${tournament.games.length + 1}`,
       status: "active",
       seats,

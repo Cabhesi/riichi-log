@@ -12,6 +12,7 @@ import {
   type TournamentRules,
 } from "@/lib/tournament";
 import { useTournamentStore } from "@/lib/useTournamentStore";
+import { nanoid } from "nanoid";
 
 export default function TournamentEditPageClient({
   tournamentId,
@@ -70,7 +71,7 @@ export default function TournamentEditPageClient({
       ...tournament,
       players: [
         ...tournament.players,
-        { id: crypto.randomUUID(), name: newPlayerName.trim() },
+        { id: nanoid(), name: newPlayerName.trim() },
       ],
     });
     setNewPlayerName("");
@@ -196,7 +197,7 @@ export default function TournamentEditPageClient({
                 <input
                   className="mt-1 w-full rounded border border-stone-300 px-3 py-2"
                   type="number"
-                  value={editableUma[place]}
+                  defaultValue={editableUma[place]}
                   onChange={(event) =>
                     setEditableUma((current) => ({
                       ...current,
